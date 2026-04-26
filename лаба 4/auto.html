@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сайт по подбору битых авто из США. Всё об аукционах Copart и IAAI: фотогалерея, видео, таблицы ставок, форма обратной связи.">
+    <meta name="keywords" content="битые авто, сша, аукцион, copart, iaai, подбор авто, лендинг">
+    <meta name="author" content="USA Auto">
+    <title>CSS Master: Битые авто из США</title>
+    
+    <!-- СПОСОБ 1: Внешний файл стилей (подключается первым для демонстрации) -->
+    <link rel="stylesheet" href="data:text/css;charset=utf-8,%2F*%20Внешний%20CSS%20файл%20-%20способ%20%231%20*%2F%0A.external-styles-demo%20%7B%0A%20%20%20%20border%3A%202px%20solid%20%239b59b6%3B%0A%20%20%20%20background%3A%20%23f3e5f5%3B%0A%20%20%20%20padding%3A%2010px%3B%0A%20%20%20%20border-radius%3A%208px%3B%0A%7D">
+
+    <!-- СПОСОБ 2: Импортирование CSS -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,700&family=Montserrat:wght@300;600&family=Orbitron:wght@400;700&display=swap');
+        /*  СПОСОБ 3: Внутренняя таблица стилей (тег style)*/
+
+        
+        /* --- 1. КАСКАДНОСТЬ И ПРИОРИТЕТЫ (пункт 10) --- */
+        .priority-demo {
+            color: blue; /* будет переопределен другим селектором */
+        }
+        #unique-text {
+            color: #e67e22 !important; /* высший приоритет + важный */
+        }
+        .priority-demo.high-specificity {
+            color: red; /* класс + класс = выше, чем один класс */
+        }
+        
+        /* --- ГЛОБАЛЬНЫЕ СТИЛИ И ЕДИНИЦЫ ИЗМЕРЕНИЯ --- */
+        /* Единицы: абсолютные (px, cm), относительные (%, em, rem, vw, vh), вычисляемые (calc) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            /* Относительные единицы */
+            font-family: 'Inter', 'Segoe UI', 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            color: #1a2a3a;
+            line-height: 1.5;
+            padding: 2rem;
+            /* Вычисляемая единица: calc() */
+            font-size: calc(14px + 0.2vw);
+        }
+        
+        /* Универсальный селектор  */
+        /* Селектор по тегу */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        section {
+            background: rgba(255,255,255,0.92);
+            margin-bottom: 2rem;
+            padding: 1.8rem;
+            border-radius: 28px;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+        }
+        
+        /* Псевдокласс :hover для секций - трансформация */
+        section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.15);
+        }
+        
+        /* Селектор идентификатора */
+        #gallery {
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+        }
+        
+        /* Селектор класса */
+        .custom-heading {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            background: linear-gradient(120deg, #2c3e50, #3498db);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            border-left: 5px solid #f39c12;
+            padding-left: 20px;
+        }
+        
+        /* Дочерний селектор ( > ) */
+        nav > ul {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            list-style: none;
+            background: #2c3e50;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+        }
+        
+        /* Соседний селектор ( + ) */
+        h2 + p {
+            font-weight: 500;
+            color: #2c3e50;
+            margin-top: 0.25rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Селектор атрибута */
+        a[target="_blank"] {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>') no-repeat right center;
+            padding-right: 18px;
+            background-size: 12px;
+        }
+        
+        /* Псевдокласс :nth-child (дополнительно) + оформление ссылок */
+        nav a {
+            text-decoration: none;
+            color: #ecf0f1;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+        
+        /* Hover-эффекты для гиперссылок */
+        nav a:hover {
+            background: #f39c12;
+            color: #1e2a36;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        
+        /* Стилизация списков с графическим маркером  */
+        .styled-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .styled-list li {
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="%23e67e22"><circle cx="12" cy="12" r="8"/></svg>') left center no-repeat;
+            padding-left: 28px;
+            background-size: 18px;
+            margin-bottom: 0.6rem;
+        }
+        
+        /* 2. Шрифты: нестандартные (Google Fonts: Inter, Montserrat, Orbitron) подключены через @import */
+        /* 3. Цвет и фон: градиенты, цвет элементов */
+        /* 4. Оформление текста */
+        .text-styles-demo {
+            background: #fff0e0;
+            padding: 1rem;
+            border-radius: 20px;
+        }
+        .text-styles-demo p {
+            margin: 10px 0;
+        }
+        .italic { font-style: italic; }
+        .bold { font-weight: 800; }
+        .underline { text-decoration: underline; }
+        .line-through { text-decoration: line-through; }
+        .overline { text-decoration: overline; }
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.2); font-size: 1.2rem; }
+        
+        /* 5. Изображения: скругление, круглые, тени, градиенты */
+        .gallery-img {
+            width: 260px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 20px; /* скругление углов */
+            border: 4px solid white;
+            box-shadow: 0 15px 25px -8px rgba(0,0,0,0.3);
+            transition: all 0.4s;
+        }
+        .gallery-img:hover {
+            transform: scale(1.02) rotate(1deg);
+            box-shadow: 0 25px 30px -10px black;
+        }
+        .circle-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f39c12;
+            box-shadow: 0 0 0 5px rgba(243,156,18,0.3);
+            margin: 10px;
+        }
+        
+        /* 6. Таблицы (цвет, фон, бордеры) */
+        .custom-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .custom-table th {
+            background: linear-gradient(145deg, #1e4668, #2c5a8c);
+            color: white;
+            padding: 14px;
+            font-weight: 700;
+        }
+        .custom-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            background-color: #fefefe;
+        }
+        .custom-table tr:hover td {
+            background-color: #fef5e7;
+        }
+        
+        /* 7. Кнопки и поля форм (стилизация) */
+        .styled-input, .styled-select, .styled-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e7ff;
+            border-radius: 30px;
+            font-family: inherit;
+            transition: 0.2s;
+            background: white;
+        }
+        .styled-input:focus, .styled-select:focus, .styled-textarea:focus {
+            border-color: #f39c12;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(243,156,18,0.2);
+        }
+        .btn-custom {
+            background: linear-gradient(95deg, #e67e22, #f39c12);
+            border: none;
+            padding: 12px 32px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(95deg, #d35400, #e67e22);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        /* 8. Анимация и трансформация (пункт 9) */
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.02); opacity: 1; background: #ffe6cc; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .animated-card {
+            animation: pulse 2s infinite ease-in-out;
+            background: #fef3e2;
+            border-radius: 20px;
+            padding: 15px;
+        }
+        .transform-rotate {
+            transition: transform 0.3s;
+            display: inline-block;
+        }
+        .transform-rotate:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+        
+        /* Дополнительный градиент */
+        footer {
+            background: #1e2a36;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 40px;
+            margin-top: 2rem;
+        }
+    </style>
+    
+    <!-- СПОСОБ 4: Внутритеговое включение (inline) будет применено к одному элементу в коде ниже -->
+</head>
+<body>
+
+<main>
+    <header style="background: linear-gradient(110deg, #0f2027, #203a43, #2c5364); color: white; padding: 2rem; border-radius: 40px; text-align: center; margin-bottom: 2rem;">
+        <!-- inline-стиль для демонстрации 4 способа -->
+        <h1 style="font-size: 2.5rem; letter-spacing: 2px; text-shadow: 3px 3px 0 #00000055;"> USA Auto <span style="background: #f39c12; padding: 0 10px; border-radius: 40px;">Premium CSS</span></h1>
+        <p style="font-weight: 300; max-width: 700px; margin: 0 auto;">Синтаксис, 10 селекторов, анимация, единицы, каскадность — полный спектр возможностей CSS</p>
+    </header>
+    
+    <!-- навигация -->
+    <nav>
+        <ul>
+            <li><a href="#selectors-demo">Селекторы</a></li>
+            <li><a href="#text-fonts">Текст/Шрифты</a></li>
+            <li><a href="#images-animation">Изобр+Аним</a></li>
+            <li><a href="#table-styling">Таблица</a></li>
+            <li><a href="#form-elements">Форма</a></li>
+            <li><a href="#list-styles">Списки</a></li>
+            <li><a href="https://www.copart.com" target="_blank">Copart.com</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Шрифты и текст + оформление -->
+    <section id="text-fonts">
+        <h2 class="custom-heading">Шрифты (Inter, Montserrat, Orbitron) и оформление текста</h2>
+        <div class="text-styles-demo">
+            <p class="italic">Курсивный текст (font-style: italic) – элегантный акцент</p>
+            <p class="bold">Жирный шрифт 800 — важная информация</p>
+            <p class="underline">Подчеркнутый текст (text-decoration: underline)</p>
+            <p class="line-through">Перечеркнутый / зачеркнутый (line-through) – старая цена 5000$</p>
+            <p class="overline">Линия сверху (overline) – необычный стиль</p>
+            <p class="text-shadow">Текст с тенью – эффектный заголовок</p>
+            <p><span style="font-family: 'Orbitron';">Orbitron (нестандартный) — для цифр и аукционных лотов</span> и <span style="font-family: 'Montserrat';">Montserrat — альтернативный шрифт</span></p>
+            <p><mark>Подсветка маркером (mark)</mark> и <code>код внутри текста</code></p>
+        </div>
+    </section>
+    
+    <!-- Изображения: скругление, круглые, тени, градиенты + анимация -->
+    <section id="images-animation">
+        <h2 class="custom-heading">Оформление изображений: градиенты, тени, круглые фото + Анимация</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center;">
+            <img src="image/dvs.jpg" alt="demo car" class="gallery-img">
+            <img src="image/lot.jpg" class="circle-img" alt="круглое авто">
+            <div class="animated-card transform-rotate">
+                <div style="background: #e67e22; width: 100px; height: 100px; border-radius: 20px; margin-top: 10px; background: linear-gradient(45deg, #f39c12, #e67e22);"></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Таблица стилизованная -->
+    <section>
+        <h2 class="custom-heading">Таблица ставок с кастомным дизайном</h2>
+        <table class="custom-table">
+            <thead>
+                <tr><th>Лот</th><th>Год</th><th>Статус</th><th>Цена ($)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>BMW X5</td><td>2021</td><td>Salvage</td><td>8700</td></tr>
+                <tr><td>Ford Mustang GT</td><td>2022</td><td>Run & Drive</td><td>11200</td></tr>
+                <tr><td>Toyota Camry</td><td>2023</td><td>Clean Title</td><td>9500</td></tr>
+            </tbody>
+        </table>
+    </section>
+    
+    <!-- Форма + кнопки и поля -->
+    <section id="form-elements">
+        <h2 class="custom-heading">Стилизация формы (поля, кнопки)</h2>
+        <form action="#" method="post">
+            <div style="margin-bottom: 15px;">
+                <label>Имя:</label>
+                <input type="text" class="styled-input" placeholder="Ваше имя">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Автомобиль:</label>
+                <select class="styled-select">
+                    <option>BMW</option><option>Audi</option><option>Mercedes</option>
+                </select>
+            </div>
+            <div style="margin-bottom: 15px;">
+                <label>Сообщение:</label>
+                <textarea rows="3" class="styled-textarea" placeholder="Опишите пожелания..."></textarea>
+            </div>
+            <button type="button" class="btn-custom">Отправить заявку</button>
+        </form>
+    </section>
+    
+    <!-- Списки с кастомными маркерами -->
+    <section id="list-styles">
+        <h2 class="custom-heading">Стилизация списков (графический маркер)</h2>
+        <div style="display: flex; gap: 40px; flex-wrap: wrap;">
+            <div>
+                <h3>Маркер SVG (оранжевый кружок)</h3>
+                <ul class="styled-list">
+                    <li>Прямые торги на Copart</li>
+                    <li>Доставка до Калининграда</li>
+                    <li>Растаможка под ключ</li>
+                </ul>
+            </div>
+            <div>
+                <ul class="list-marker-custom styled-list" style="list-style: none;">
+                    <li>VIN-отчет Carfax</li>
+                    <li>Фотоотчет повреждений</li>
+                    <li>Сопровождение сделки</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Демонстрация единиц измерения (абсолютные, относительные, вычисляемые) -->
+    <section>
+        <h2 class="custom-heading">Единицы измерения CSS: абсолютные (px, cm), относительные (%, em, rem, vw, vh), вычисляемые (calc)</h2>
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <div style="width: 150px; height: 150px; background: #3498db; border-radius: 20px; font-size: 14px; padding: 1rem;">Абсолют: 150px</div>
+            <div style="width: 30%; background: #2ecc71; padding: 1rem; border-radius: 20px;">Относительная ширина: 30% от родителя</div>
+            <div style="width: calc(50% - 20px); background: #e67e22; padding: 1rem; border-radius: 20px;">Вычисляемая: calc(50% - 20px)</div>
+            <div style="font-size: 1.5rem; background: #9b59b6; padding: 0.8rem; border-radius: 20px; color:white;">rem (1.5rem) относительно корня</div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
