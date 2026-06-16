@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР5 - Grid CSS | Реальные примеры с фото и текстом | Поплутин К.Р.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            padding: 20px;
+            font-size: 18px;
+        }
+        
+        /*  ОСНОВНОЙ GRID-КОНТЕЙНЕР (ВСЕ СВОЙСТВА)  */
+        .master-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #0d0d0d;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(255,217,102,0.15);
+            border: 1px solid #ffd966;
+            
+            /* 1. display: grid */
+            display: grid;
+            
+            /* 2. grid-template-rows + grid-template-columns с repeat() и minmax() */
+            grid-template-rows: repeat(3, minmax(80px, auto));
+            grid-template-columns: minmax(260px, 1fr) 2.5fr minmax(240px, 1fr);
+            
+            /* 3. grid-template-areas - именованные области */
+            grid-template-areas: 
+                "header header header"
+                "sidebar content extra"
+                "footer footer footer";
+            
+            /* 4. grid-gap */
+            grid-row-gap: 20px;
+            grid-column-gap: 24px;
+            grid-gap: 20px 24px;
+            
+            /* 5. Выравнивание всей сетки */
+            align-content: center;
+            justify-content: center;
+            place-content: center;
+            
+            /* 6. Выравнивание элементов внутри ячеек */
+            align-items: stretch;
+            justify-items: stretch;
+            place-items: stretch stretch;
+            
+            /* 7. Автоматические строки/колонки */
+            grid-auto-rows: minmax(70px, auto);
+            grid-auto-columns: minmax(120px, auto);
+            
+            /* 8. Плотный поток */
+            grid-auto-flow: row dense;
+            
+            padding: 28px 24px;
+            background: #0f0f12;
+        }
+        
+        /* СТИЛИ ДЛЯ ОБЛАСТЕЙ С РЕАЛЬНЫМ КОНТЕНТОМ */
+        .grid-header {
+            grid-area: header;
+            background: linear-gradient(135deg, #2c2c2c, #1f1f2a);
+            color: #ffd966;
+            text-align: center;
+            padding: 20px 24px;
+            border-radius: 20px;
+            border-bottom: 3px solid #ffd966;
+        }
+        .logo-text {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            display: inline-block;
+        }
+        .student-name {
+            font-size: 0.9rem;
+            color: #ddd;
+            margin-top: 8px;
+        }
+        
+        /* Сайдбар — профиль с фото */
+        .grid-sidebar {
+            grid-area: sidebar;
+            background: #1a1a24;
+            border-radius: 20px;
+            border: 1px solid #ffd966;
+            padding: 20px 16px;
+            color: #ffd966;
+        }
+        .profile-photo {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #ffd966;
+            margin-bottom: 16px;
+            background: #2a2a2a;
+        }
+        .profile-name {
+            font-size: 1.4rem;
+            text-align: center;
+            margin: 10px 0 5px;
+        }
+        .profile-bio {
+            font-size: 0.85rem;
+            color: #ccc;
+            text-align: center;
+            line-height: 1.4;
+        }
+        .prop-list {
+            list-style: none;
+            font-size: 0.75rem;
+            margin-top: 20px;
+            border-top: 1px solid #ffd96633;
+            padding-top: 15px;
+        }
+        .prop-list li {
+            padding: 6px 0;
+            color: #ccc;
+            border-bottom: 1px solid #333;
+        }
+        .prop-list li span {
+            color: #ffd966;
+            font-family: monospace;
+        }
+        
+        /* Основной контент — галерея / новости */
+        .grid-content {
+            grid-area: content;
+            background: #12121a;
+            border-radius: 20px;
+            border: 1px solid #ffaa44;
+            padding: 20px;
+            color: #eee;
+        }
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+            margin-top: 15px;
+        }
+        .news-card {
+            background: #1e1e2a;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.2s;
+            border: 1px solid #ffd96633;
+        }
+        .news-img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            display: block;
+        }
+        .news-text {
+            padding: 12px;
+        }
+        .news-text h4 {
+            color: #ffd966;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .news-text p {
+            font-size: 0.75rem;
+            color: #bbb;
+        }
+        
+        /* Блок extra — фотоколлаж */
+        .grid-extra {
+            grid-area: extra;
+            background: #1a1a24;
+            border-radius: 20px;
+            border: 1px solid #ffd966;
+            padding: 20px 16px;
+            color: #ffd966;
+        }
+        .collage {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .collage-img {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #ffd966;
+        }
+        .quote {
+            font-style: italic;
+            font-size: 0.8rem;
+            background: #0f0f15;
+            padding: 12px;
+            border-radius: 16px;
+            margin-top: 15px;
+            color: #ddd;
+        }
+        
+        .grid-footer {
+            grid-area: footer;
+            background: #2c2c2c;
+            text-align: center;
+            padding: 18px;
+            border-radius: 20px;
+            color: #aaa;
+            border-top: 2px solid #ffd966;
+        }
+        .social a {
+            color: #ffd966;
+            margin: 0 12px;
+            text-decoration: none;
+        }
+        
+        /* ДЕМОНСТРАЦИЯ СВОЙСТВ ЭЛЕМЕНТОВ (grid-row-start/end и т.д.) с картинками */
+        .demo-grid-items {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: minmax(100px, auto);
+            gap: 16px;
+            margin-top: 30px;
+            background: #0a0a0e;
+            padding: 24px;
+            border-radius: 24px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid #ffd966;
+        }
+        .demo-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+            font-weight: 500;
+            border-left: 5px solid #ffd966;
+            color: #ffd966;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .demo-card img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .demo-span-rows {
+            grid-row-start: 1;
+            grid-row-end: 3;
+            background: #2a2a2a;
+            border-left-color: #ff8844;
+        }
+        .demo-span-cols {
+            grid-column-start: 2;
+            grid-column-end: 4;
+            background: #1e2a1e;
+            border-left-color: #88ff88;
+        }
+        .demo-full-width {
+            grid-column: 1 / -1;
+            grid-row: 3 / 4;
+            background: #2a2a1e;
+            border-left-color: #ffaa44;
+        }
+        .demo-custom-pos {
+            grid-row: 2 / 4;
+            grid-column: 4 / 5;
+            background: #2a1e2a;
+            border-left-color: #ff88ff;
+        }
+        .demo-grid-area-shorthand {
+            grid-area: 2 / 1 / 3 / 2;
+            background: #1e2a2a;
+            border-left-color: #44ccff;
+        }
+        .demo-card small {
+            font-size: 0.6rem;
+            color: #aaa;
+            font-family: monospace;
+        }
+        
+        /* GRID SHORTHAND ДЕМО */
+        .grid-shorthand-demo {
+            display: grid;
+            grid: auto-flow 80px / repeat(3, minmax(160px, 1fr));
+            gap: 14px;
+            max-width: 1400px;
+            margin: 30px auto 0;
+            padding: 20px;
+            background: #111116;
+            border-radius: 24px;
+            border: 1px solid #ffd966;
+        }
+        .shorthand-item {
+            background: #1a1a22;
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+            color: #ffd966;
+            border: 1px solid #ffd96655;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .shorthand-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+        }
+        
+        /* БУРГЕР-МЕНЮ */
+        .burger-checkbox { display: none; }
+        .burger-icon {
+            display: none;
+            position: fixed;
+            top: 28px;
+            left: 24px;
+            width: 34px;
+            height: 28px;
+            cursor: pointer;
+            flex-direction: column;
+            justify-content: space-between;
+            z-index: 100;
+        }
+        .burger-icon span {
+            display: block;
+            width: 100%;
+            height: 4px;
+            background: #ffd966;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 70%;
+            max-width: 280px;
+            height: 100vh;
+            background: #0a0a0e;
+            border-right: 3px solid #ffd966;
+            padding: 85px 24px 30px;
+            transition: left 0.3s ease;
+            z-index: 99;
+        }
+        .mobile-nav a {
+            display: block;
+            color: #ffd966;
+            text-decoration: none;
+            margin: 18px 0;
+            padding: 12px 18px;
+            background: rgba(255,217,102,0.08);
+            border-radius: 50px;
+        }
+        .burger-checkbox:checked ~ .mobile-nav { left: 0; }
+        .burger-checkbox:checked ~ .burger-icon span:nth-child(1) { transform: rotate(45deg) translate(10px, 10px); }
+        .burger-checkbox:checked ~ .burger-icon span:nth-child(2) { opacity: 0; }
+        .burger-checkbox:checked ~ .burger-icon span:nth-child(3) { transform: rotate(-45deg) translate(10px, -10px); }
+        
+        .desktop-nav {
+            max-width: 1400px;
+            margin: 0 auto 20px;
+            background: #1a1a1a;
+            padding: 15px 24px;
+            border-radius: 50px;
+            text-align: center;
+            border: 1px solid #ffd966;
+        }
+        .desktop-nav a {
+            color: #ffd966;
+            margin: 0 15px;
+            text-decoration: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+        .desktop-nav a:hover { background: #ffd966; color: #000; }
+        
+        /* АДАПТИВ */
+        @media (max-width: 1024px) and (min-width: 769px) {
+            body { font-size: 16px; }
+            .master-grid {
+                grid-template-columns: minmax(200px, 1fr) 2fr minmax(180px, 1fr);
+                gap: 16px;
+            }
+        }
+        @media (max-width: 768px) {
+            body { font-size: 14px; padding: 12px; }
+            .burger-icon { display: flex; }
+            .desktop-nav { display: none; }
+            .master-grid {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "sidebar"
+                    "content"
+                    "extra"
+                    "footer";
+                gap: 16px;
+            }
+            .logo-text { font-size: 1.3rem; }
+            .demo-grid-items { grid-template-columns: repeat(2, 1fr); }
+            .grid-shorthand-demo { grid: auto-flow 70px / 1fr; }
+        }
+        @media (max-width: 480px) {
+            .demo-grid-items { grid-template-columns: 1fr; }
+            .logo-text { font-size: 1.1rem; }
+        }
+        
+        .group-info {
+            text-align: center;
+            padding: 14px;
+            color: #666;
+            font-size: 0.8rem;
+            border-top: 1px solid #ffd96633;
+            max-width: 1400px;
+            margin: 20px auto 0;
+        }
+        .property-table {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 15px;
+            font-size: 0.7rem;
+        }
+        .property-item {
+            background: #1a1a1a;
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+        hr { border-color: #ffd96633; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+    <label for="burger-toggle" class="burger-icon">
+        <span></span><span></span><span></span>
+    </label>
+    <div class="mobile-nav">
+        <a href="#">Главная</a><a href="#">О нас</a><a href="#">Услуги</a><a href="#">Портфолио</a><a href="#">Блог</a><a href="#">Контакты</a>
+    </div>
+    <div class="desktop-nav">
+        <a href="#">Главная</a><a href="#">О нас</a><a href="#">Услуги</a><a href="#">Портфолио</a><a href="#">Блог</a><a href="#">Контакты</a>
+    </div>
+    
+    <!-- ОСНОВНОЙ GRID-КОНТЕЙНЕР с реальным контентом -->
+    <div class="master-grid">
+        <div class="grid-header">
+            <span class="logo-text">  Grid CSS </span>
+            <div class="student-name">Поплутин Кирилл Русланович | ПЗТ-43 | Лабораторная работа №6</div>
+        </div>
+        
+        <div class="grid-sidebar">
+            <!-- ФОТО ПРОФИЛЯ -->
+            <img class="profile-photo" src="mustang.jpg" alt="Avatar">
+            <div class="profile-name">Кирилл Поплутин</div>
+            <div class="profile-bio">Веб-разработчик. CSS Grid и создание адаптивные интерфейсы.</div>
+            <ul class="prop-list">
+                <li><span>display: grid</span> — сетка</li>
+                <li><span>grid-template-rows/cols</span> + repeat/minmax</li>
+                <li><span>grid-template-areas</span> — именованные зоны</li>
+                <li><span>grid-gap: 20px 24px</span></li>
+                <li><span>align/justify-content: center</span></li>
+                <li><span>grid-auto-flow: row dense</span></li>
+            </ul>
+        </div>
+        
+        <div class="grid-content">
+            <h3>  Галерея работ / Портфолио</h3>
+            <div class="news-grid">
+                <div class="news-card">
+                    <img class="news-img" src="lot.jpg" alt="проект">
+                    <div class="news-text"><h4>Лоты автомобилей</h4><p>Адаптивная сетка, анимации, темная тема.</p></div>
+                </div>
+                <div class="news-card">
+                    <img class="news-img" src="mustang.jpg" alt="автомобиль">
+                    <div class="news-text"><h4>автомобиль</h4><p>Grid каталог, фильтры, корзина.</p></div>
+                </div>
+                <div class="news-card">
+                    <img class="news-img" src="dvs.jpg" alt="работа">
+                    <div class="news-text"><h4>Работа</h4><p>Grid сложная компоновка виджетов.</p></div>
+                </div>
+            </div>
+            <hr>
+            <h3>Демонстрация свойств выравнивания</h3>
+            <div class="property-table">
+                <div class="property-item">align-content: center</div>
+                <div class="property-item">justify-content: center</div>
+                <div class="property-item">place-content: center</div>
+                <div class="property-item">align-items: stretch</div>
+                <div class="property-item">justify-items: stretch</div>
+                <div class="property-item">place-items: stretch</div>
+            </div>
+            <p style="margin-top: 12px; font-size:0.8rem"><code>repeat(3, minmax(80px, auto))</code> + <code>minmax(220px, 1fr)</code> — гибкие колонки.</p>
+        </div>
+        
+        <div class="grid-extra">
+            <h3>  Мини-коллаж (фотодоказательство)</h3>
+            <div class="collage">
+                <img class="collage-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23333'/%3E%3Ctext x='50' y='55' fill='%23ffd966' text-anchor='middle' font-size='12'%3EГоры%3C/text%3E%3C/svg%3E" alt="пейзаж">
+                <img class="collage-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23444'/%3E%3Ctext x='50' y='55' fill='%23ffaa66' text-anchor='middle'%3EКод%3C/text%3E%3C/svg%3E" alt="код">
+                <img class="collage-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23555'/%3E%3Ctext x='50' y='55' fill='%23ffd966' text-anchor='middle'%3EMакет%3C/text%3E%3C/svg%3E" alt="дизайн">
+                <img class="collage-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23222'/%3E%3Ctext x='50' y='55' fill='%23ffaa66' text-anchor='middle'%3EGrid%3C/text%3E%3C/svg%3E" alt="grid">
+            </div>
+            <p style="margin-top:12px; font-size:0.7rem"><code>grid-auto-rows: minmax(70px, auto)</code></p>
+        </div>
+        
+        <div class="grid-footer">
+            <p>© 2026 Адаптивная вёрстка | Поплутин Кирилл Русланович</p>
+            <div class="social"><a href="#">VK</a> | <a href="#">Instagram</a> | <a href="#">Telegram</a></div>
+        </div>
+    </div>
+    
+    <!-- ДЕМОНСТРАЦИЯ СВОЙСТВ ДЛЯ GRID-ЭЛЕМЕНТОВ с реальными фото -->
+    <h2 style="max-width: 1400px; margin: 40px auto 15px; color: #ffd966; padding-left: 10px;"> Свойства элементов: позиционирование с фото</h2>
+    <div class="demo-grid-items">
+        <div class="demo-card">
+            <img src="dvs.jpg" alt="img1">
+            Обычный элемент
+            <small>auto-placement</small>
+        </div>
+        <div class="demo-card demo-span-rows">
+            <img src="mustang.jpg" alt="span">
+            grid-row: 1 / 3
+            <small>высота 2 строки</small>
+        </div>
+        <div class="demo-card demo-span-cols">
+            <img src="lot.jpg" alt="cols">
+            grid-column: span 2
+            <small>ширина 2 колонок</small>
+        </div>
+        <div class="demo-card">
+            <img src="mustang.jpg" alt="img4">
+            Ячейка 4
+        </div>
+        <div class="demo-card demo-full-width">
+            <img src="lot.jpg" alt="full">
+            grid-column: 1 / -1
+            <small>на всю ширину</small>
+        </div>
+        <div class="demo-card demo-custom-pos">
+            <img src="mustang.jpg" alt="custom">
+            grid-row: 2/4; col:4
+            <small>явная позиция</small>
+        </div>
+        <div class="demo-card demo-grid-area-shorthand">
+            <img src="dvs.jpg" alt="area">
+            grid-area: 2/1/3/2
+            <small>shorthand</small>
+        </div>
+        <div class="demo-card">
+            <img src="lot.jpg" alt="img8">
+            Авторазмещение
+        </div>
+    </div>
+    
+    <!-- GRID SHORTHAND с иконками/фото -->
+    <h2 style="max-width: 1400px; margin: 35px auto 10px; color: #ffd966; padding-left: 10px;">  grid: auto-flow / repeat()</h2>
+    <div class="grid-shorthand-demo">
+        <div class="shorthand-item"><img src="dvs.jpg" alt="icon"> Ремонт</div>
+        <div class="shorthand-item"><img src="lot.jpg" alt="cam"> Парковка</div>
+        <div class="shorthand-item"><img src="mustang.jpg" alt="art"> Машина</div>
+    </div>
+ 
+    <div class="group-info">
+        Выполнил: Поплутин Кирилл Русланович (ПЗТ-43) | Все свойства Grid CSS 
+    </div>
+</body>
+</html>
