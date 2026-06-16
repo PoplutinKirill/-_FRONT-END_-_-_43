@@ -1,0 +1,308 @@
+/* ========== ОБЩИЕ СТИЛИ ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #0a0a0a;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+.site-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: #0f0f0f;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== ХЕДЕР И НАВИГАЦИЯ ========== */
+.main-header {
+    background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 2px solid #ffd966;
+}
+
+.logo-text {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    background: linear-gradient(120deg, #ffd966, #ffaa33);
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+.student-name {
+    color: #888;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.main-nav {
+    background: #1a1a1a;
+    padding: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #333;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #ffd966;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: #ffd966;
+    color: #000;
+}
+
+/* ========== СЕТКА КОНТЕНТА ========== */
+.content-wrapper {
+    padding: 40px 20px;
+    flex-grow: 1;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr; /* Nike шире, форма уже */
+    gap: 30px;
+}
+
+.content-section {
+    background: #16161a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+/* ========== СТИЛИ КАРТОЧКИ NIKE ========== */
+.nike-card {
+    border-top: 4px solid #ffd966;
+}
+
+.badge-new {
+    background: rgba(255, 217, 102, 0.1);
+    color: #ffd966;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.product-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.product-image-wrapper {
+    background: #0d0d0d;
+    height: 300px;
+    border-radius: 16px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.nike-logo-bg {
+    position: absolute;
+    width: 60%;
+    opacity: 0.05;
+}
+
+.placeholder-img {
+    color: #444;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.price {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffd966;
+}
+
+.rating { color: #f5a623; }
+
+.option-label {
+    font-size: 0.8rem;
+    color: #888;
+    margin-bottom: 10px;
+}
+
+.colors, .sizes-grid {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.color-item {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.color-item.selected { border-color: #ffd966; }
+.black { background: #000; border: 1px solid #333; }
+.white { background: #fff; }
+.beige { background: #d2b48c; }
+
+.size-item {
+    padding: 8px 15px;
+    border: 1px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.size-item.selected {
+    background: #ffd966;
+    color: #000;
+    border-color: #ffd966;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+/* ========== ФОРМА РЕГИСТРАЦИИ ========== */
+.custom-heading {
+    color: #ffd966;
+    margin-bottom: 25px;
+    border-left: 4px solid #ffd966;
+    padding-left: 15px;
+}
+
+.input-group { margin-bottom: 18px; }
+.input-row { display: flex; gap: 15px; }
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    color: #bbb;
+}
+
+.styled-input {
+    width: 100%;
+    background: #222;
+    border: 1px solid #333;
+    padding: 12px 15px;
+    border-radius: 12px;
+    color: #fff;
+    transition: 0.3s;
+}
+
+.styled-input:focus {
+    border-color: #ffd966;
+    outline: none;
+    background: #2a2a2a;
+}
+
+/* ========== КНОПКИ ========== */
+.btn-primary {
+    background: #ffd966;
+    color: #000;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    flex: 1;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #ffaa33;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid #ffd966;
+    color: #ffd966;
+    padding: 14px 25px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.full-width { width: 100%; }
+
+/* ========== ФУТЕР ========== */
+.main-footer {
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #222;
+    background: #0d0d0d;
+}
+
+.social-links a {
+    color: #888;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+/* ========== АДАПТИВНОСТЬ ========== */
+@media (max-width: 1024px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-links { display: none; } /* Здесь обычно включается бургер */
+    
+    .burger-icon {
+        display: flex;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        z-index: 1001;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+    }
+
+    .burger-icon span {
+        width: 30px;
+        height: 3px;
+        background: #ffd966;
+    }
+
+    .action-buttons { flex-direction: column; }
+}
+
+.burger-checkbox { display: none; }

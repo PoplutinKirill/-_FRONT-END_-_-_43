@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Объединённый проект | Регистрация + Nike</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0e0e0 0%, #c0c0c0 100%);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+            padding: 40px 20px;
+        }
+
+        /* Основной контейнер */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        /* БЛОК 1: КАРТОЧКА ТОВАРА NIKE */
+        .nike-card {
+            flex: 1;
+            min-width: 380px;
+            background: #fff;
+            padding: 30px 40px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            border-radius: 28px;
+            transition: transform 0.2s;
+        }
+        .nike-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        .logo {
+            width: 70px;
+            margin-right: 15px;
+        }
+        .header-title {
+            font-size: 14px;
+            color: #777;
+            font-weight: 500;
+        }
+        .content {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 30px;
+        }
+        .product-image-wrapper {
+            background: #f7f7f7;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .product-image {
+            width: 100%;
+            max-width: 360px;
+            border-radius: 24px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .badge-new {
+            display: inline-block;
+            background: #e4f6e8;
+            color: #1a7f2e;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+        .product-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1a1a1a;
+        }
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 22px;
+        }
+        .stars {
+            color: #f5a623;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+        .rating-number {
+            font-weight: 600;
+            color: #333;
+        }
+        .rating-count {
+            color: #999;
+            font-size: 13px;
+        }
+        .price-block {
+            display: flex;
+            align-items: baseline;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .price {
+            font-size: 32px;
+            font-weight: 800;
+            color: #e53935;
+        }
+        .credit-link {
+            color: #1a7f2e;
+            font-size: 14px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .section-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .colors {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .color-item {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .color-item.selected {
+            border-color: #000;
+            transform: scale(1.02);
+        }
+        .black { background: #111; }
+        .white { background: #fff; border: 1px solid #ddd; }
+        .beige { background: #d9c3a3; }
+        .sizes-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .size-item {
+            padding: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            background: #fff;
+            transition: 0.1s;
+        }
+        .size-item.selected {
+            background: #000;
+            color: #fff;
+            border-color: #000;
+        }
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .btn {
+            padding: 14px 28px;
+            border-radius: 40px;
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+        .credit {
+            background: #e4f6e8;
+            color: #1a7f2e;
+        }
+        .cart {
+            background: #e53935;
+            color: #fff;
+            flex: 1;
+        }
+        .cart:hover {
+            background: #c62828;
+        }
+        .credit:hover {
+            background: #c8e6d9;
+        }
+
+        /* БЛОК 2: ФОРМА РЕГИСТРАЦИИ */
+        .reg-card {
+            flex: 0.8;
+            min-width: 360px;
+            background: #ffffff;
+            padding: 35px 38px 45px;
+            border-radius: 28px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .reg-card:hover {
+            transform: translateY(-5px);
+        }
+        .title {
+            text-align: center;
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 28px;
+            color: #111;
+            letter-spacing: 2px;
+            border-bottom: 3px solid #e53935;
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 12px;
+        }
+        .form {
+            display: flex;
+            flex-direction: column;
+        }
+        .label {
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #444;
+            font-weight: 600;
+        }
+        .input {
+            height: 44px;
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            padding: 0 14px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .input:focus {
+            outline: none;
+            border-color: #e53935;
+            box-shadow: 0 0 0 3px rgba(229,57,53,0.2);
+        }
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+        }
+        .checkbox input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .reg-btn {
+            margin-top: 18px;
+            width: 100%;
+            height: 50px;
+            background: #e53935;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .reg-btn:hover {
+            background: #c62828;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(229,57,53,0.3);
+        }
+        
+        /* Дополнительная секция с разделителем */
+        .section-divider {
+            width: 100%;
+            text-align: center;
+            margin: 20px 0 10px;
+            font-size: 14px;
+            color: rgba(0,0,0,0.5);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 860px) {
+            .main-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nike-card, .reg-card {
+                width: 100%;
+                max-width: 580px;
+            }
+            .content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .product-image-wrapper {
+                padding: 20px;
+            }
+        }
+        @media (max-width: 500px) {
+            .nike-card, .reg-card {
+                padding: 20px;
+                min-width: auto;
+            }
+            .sizes-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Доп. стили для звездочек */
+        .required-star::after {
+            content: " *";
+            color: #e53935;
+        }
+        hr {
+            margin: 15px 0;
+            border-color: #eee;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        
+        <!-- ЧАСТЬ 1: КАРТОЧКА ТОВАРА NIKE (оригинальная структура) -->
+        <div class="nike-card">
+            <header class="header">
+                <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a6/Logo_NIKE.svg" alt="Nike">
+                <div class="header-title">Интернет‑магазин • Мужская обувь</div>
+            </header>
+
+            <main class="content">
+                <section class="product-image-wrapper">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23f0f0f0'/%3E%3Ctext x='200' y='160' font-size='20' fill='%23333' text-anchor='middle'%3ENike Court Vision LO%3C/text%3E%3C/svg%3E" alt="Nike Court Vision" class="product-image">
+                </section>
+
+                <section class="product-info">
+                    <div class="badge-new">Новая коллекция</div>
+                    <h1 class="product-title">Кеды мужские Nike Court Vision LO</h1>
+
+                    <div class="rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="rating-number">4.0</span>
+                        <span class="rating-count">(52 отзыва)</span>
+                    </div>
+
+                    <div class="price-block">
+                        <div class="price">4 999 ₽</div>
+                        <div class="credit-link">В кредит</div>
+                    </div>
+
+                    <div class="section-label">Цвет</div>
+                    <div class="colors">
+                        <div class="color-item black"></div>
+                        <div class="color-item white"></div>
+                        <div class="color-item beige selected"></div>
+                    </div>
+
+                    <div class="section-label">Размер (RU)</div>
+                    <div class="sizes-grid">
+                        <div class="size-item">39.5</div>
+                        <div class="size-item">40</div>
+                        <div class="size-item">41</div>
+                        <div class="size-item">41.5</div>
+                        <div class="size-item">42</div>
+                        <div class="size-item">43</div>
+                        <div class="size-item">43.5</div>
+                        <div class="size-item selected">44</div>
+                        <div class="size-item">44.5</div>
+                        <div class="size-item">45</div>
+                    </div>
+
+                    <div class="buttons">
+                        <button class="btn credit">В кредит</button>
+                        <button class="btn cart">В КОРЗИНУ</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ЧАСТЬ 2: ФОРМА РЕГИСТРАЦИИ (полностью сохранена структура) -->
+        <div class="reg-card">
+            <h1 class="title">РЕГИСТРАЦИЯ</h1>
+
+            <form class="form">
+                <label class="label">№ лицевого счета *</label>
+                <input class="input" type="text" placeholder="Введите номер">
+
+                <label class="label">Номер дома *</label>
+                <input class="input" type="text" placeholder="Например: 12">
+
+                <label class="label">Литера дома</label>
+                <input class="input" type="text" placeholder="А, Б, В...">
+
+                <label class="label">Номер квартиры</label>
+                <input class="input" type="text" placeholder="45">
+
+                <label class="label">Расширение номера квартиры</label>
+                <input class="input" type="text" placeholder="офис/комната">
+
+                <label class="label">E-mail адрес *</label>
+                <input class="input" type="email" placeholder="example@mail.ru">
+
+                <label class="label">Пароль *</label>
+                <input class="input" type="password" placeholder="••••••••">
+
+                <label class="checkbox">
+                    <input type="checkbox">
+                    <span>Желаю получать суперпредложения по акциям компании</span>
+                </label>
+
+                <label class="checkbox">
+                    <input type="checkbox">
+                    <span>Принимаю условия обработки данных</span>
+                </label>
+
+                <button class="reg-btn" type="button">Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        ⚡ Объединённый проект: карточка товара Nike + форма регистрации | Адаптивная вёрстка
+    </div>
+
+    <!-- Небольшой скрипт для демонстрации интерактива (клики по размерам и цветам - для правдоподобия) -->
+    <script>
+        // Эмуляция выбора размера и цвета (необязательная интерактивность)
+        const sizeItems = document.querySelectorAll('.size-item');
+        sizeItems.forEach(item => {
+            item.addEventListener('click', function() {
+                sizeItems.forEach(si => si.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        const colorItems = document.querySelectorAll('.color-item');
+        colorItems.forEach(item => {
+            item.addEventListener('click', function() {
+                colorItems.forEach(ci => ci.classList.remove('selected'));
+                this.classList.add('selected');
+            });
+        });
+
+        // Кнопки "В кредит" и "В корзину" - просто имитация
+        const creditBtn = document.querySelector('.credit');
+        const cartBtn = document.querySelector('.cart');
+        if(creditBtn) {
+            creditBtn.addEventListener('click', () => alert('Оформление кредита (демо)'));
+        }
+        if(cartBtn) {
+            cartBtn.addEventListener('click', () => alert('Товар добавлен в корзину'));
+        }
+
+        const regButton = document.querySelector('.reg-btn');
+        if(regButton) {
+            regButton.addEventListener('click', () => {
+                alert('Форма регистрации (демо-режим). Данные не отправляются.');
+            });
+        }
+    </script>
+</body>
+</html>

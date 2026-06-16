@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Объединенный проект | Nike + Регистрация</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, 'Inter', -apple-system, sans-serif;
+            background: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.5;
+        }
+
+        .site-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #0f0f0f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-header {
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            text-align: center;
+            padding: 40px 20px 30px;
+            border-bottom: 2px solid #ffd966;
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(120deg, #ffd966, #ffaa33);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+        }
+
+        .student-name {
+            color: #aaa;
+            margin-top: 10px;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        .burger-checkbox {
+            display: none;
+        }
+
+        .burger-icon {
+            display: none;
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 1002;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            background: rgba(15,15,15,0.85);
+            padding: 10px;
+            border-radius: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .burger-icon span {
+            width: 28px;
+            height: 3px;
+            background: #ffd966;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        .main-nav {
+            background: #111;
+            padding: 12px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #2a2a2a;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #ffd966;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 18px;
+            border-radius: 40px;
+            transition: 0.25s;
+            font-size: 1rem;
+        }
+
+        .nav-links a:hover {
+            background: #ffd966;
+            color: #0a0a0a;
+        }
+
+        .content-wrapper {
+            padding: 40px 24px;
+            flex-grow: 1;
+        }
+
+        /* Вертикальная структура: карточка сверху, форма снизу */
+        .vertical-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        .content-section {
+            background: #16161a;
+            border: 1px solid #2a2a2a;
+            border-radius: 28px;
+            padding: 28px 30px;
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s;
+        }
+
+        /* ========== NIKE CARD  ========== */
+        .nike-card {
+            border-top: 5px solid #ffd966;
+        }
+
+        .badge-new {
+            background: rgba(255, 217, 102, 0.12);
+            color: #ffd966;
+            display: inline-flex;
+            padding: 5px 14px;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .product-title {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.3px;
+        }
+
+        /* Блок для фотографии кроссовка — без наложения текста */
+        .product-image-wrapper {
+            background: radial-gradient(circle at 30% 20%, #1a1a1a, #080808);
+            height: 280px;
+            border-radius: 24px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 0;  /* Убираем отступ снизу, чтобы текст был ниже */
+            border: 1px solid #2c2c2c;
+        }
+
+        /* Изображение кроссовка должно быть видно ярко и четко */
+        .shoe-image {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6));
+            transition: transform 0.2s;
+            z-index: 3;
+        }
+
+        /* Нижняя информационная панель: сюда вынесли информацию о цвете/размере */
+        .product-info-panel {
+            margin-top: 18px;
+            margin-bottom: 18px;
+            background: rgba(255, 217, 102, 0.05);
+            border-radius: 40px;
+            padding: 10px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid rgba(255,217,102,0.2);
+        }
+
+        .selected-detail {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #ffd966;
+            letter-spacing: 0.3px;
+        }
+
+        .selected-detail span {
+            color: #fff;
+            font-weight: 600;
+            background: #26262c;
+            padding: 4px 12px;
+            border-radius: 30px;
+            margin-left: 8px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #ffd966;
+            letter-spacing: -0.5px;
+        }
+
+        .rating {
+            color: #f5b642;
+            font-size: 1rem;
+        }
+
+        .option-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #bbb;
+            margin: 5px 0 10px 0;
+            letter-spacing: 0.3px;
+        }
+
+        .colors {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .color-item {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .color-item.selected {
+            border-color: #ffd966;
+            transform: scale(1.05);
+            box-shadow: 0 0 0 2px rgba(255,217,102,0.5);
+        }
+
+        .black { background: #111; border: 1px solid #444; }
+        .white { background: #f5f5f5; border: 1px solid #aaa; }
+        .beige { background: #e5c9a0; }
+
+        .sizes-grid {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+        }
+
+        .size-item {
+            padding: 8px 18px;
+            border: 1px solid #3a3a3a;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+            background: #1e1e1e;
+        }
+
+        .size-item.selected {
+            background: #ffd966;
+            color: #0a0a0a;
+            border-color: #ffd966;
+            font-weight: 700;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        /*  ФОРМА РЕГИСТРАЦИИ  */
+        .custom-heading {
+            color: #ffd966;
+            margin-bottom: 28px;
+            border-left: 4px solid #ffd966;
+            padding-left: 18px;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 18px;
+        }
+
+        .input-row .input-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            color: #ccc;
+            font-weight: 500;
+        }
+
+        .styled-input {
+            width: 100%;
+            background: #1e1e22;
+            border: 1px solid #333;
+            padding: 12px 16px;
+            border-radius: 16px;
+            color: #fff;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+
+        .styled-input:focus {
+            border-color: #ffd966;
+            outline: none;
+            background: #26262c;
+            box-shadow: 0 0 0 2px rgba(255,217,102,0.2);
+        }
+
+        .error-border {
+            border-color: #ff6b6b !important;
+            background: #2e1e1e !important;
+        }
+
+        .error-message {
+            color: #ff8a7a;
+            font-size: 0.7rem;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0 25px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        .checkbox-container input {
+            width: 18px;
+            height: 18px;
+            accent-color: #ffd966;
+            cursor: pointer;
+        }
+
+        /* КНОПКИ  */
+        .btn-primary {
+            background: #ffd966;
+            color: #0a0a0a;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary:hover {
+            background: #ffcd4a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(255,217,102,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1.5px solid #ffd966;
+            color: #ffd966;
+            padding: 12px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,217,102,0.1);
+            transform: translateY(-1px);
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+        /* ФУТЕР  */
+        .main-footer {
+            padding: 28px 24px;
+            text-align: center;
+            border-top: 1px solid #222;
+            background: #0b0b0b;
+            font-size: 0.85rem;
+        }
+
+        .social-links a {
+            color: #aaafb5;
+            text-decoration: none;
+            margin: 0 10px;
+            transition: 0.2s;
+        }
+        .social-links a:hover { color: #ffd966; }
+
+        /* уведомления */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e1e1e;
+            backdrop-filter: blur(12px);
+            color: #ffd966;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1200;
+            border: 1px solid #ffd966;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            transition: 0.2s;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        /* АДАПТИВНОСТЬ  */
+        @media (max-width: 768px) {
+            .burger-checkbox {
+                display: none;
+            }
+            .burger-icon {
+                display: flex;
+            }
+            .main-nav {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                width: 70%;
+                max-width: 280px;
+                height: 100vh;
+                background: #0c0c0c;
+                backdrop-filter: blur(12px);
+                transition: 0.3s ease-in-out;
+                padding-top: 80px;
+                border-right: 1px solid #ffd96655;
+                z-index: 1001;
+            }
+            .nav-links {
+                flex-direction: column;
+                gap: 24px;
+                padding-left: 28px;
+            }
+            .nav-links a {
+                display: inline-block;
+                font-size: 1.2rem;
+            }
+            .burger-checkbox:checked ~ .main-nav {
+                left: 0;
+                box-shadow: 4px 0 30px rgba(0,0,0,0.8);
+            }
+            .burger-checkbox:checked ~ .burger-icon span:nth-child(1) {
+                transform: rotate(45deg) translate(8px, 6px);
+            }
+            .burger-checkbox:checked ~ .burger-icon span:nth-child(2) {
+                opacity: 0;
+            }
+            .burger-checkbox:checked ~ .burger-icon span:nth-child(3) {
+                transform: rotate(-45deg) translate(8px, -6px);
+            }
+            .action-buttons {
+                flex-direction: column;
+            }
+            .input-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .product-title {
+                font-size: 1.5rem;
+            }
+            .price {
+                font-size: 1.8rem;
+            }
+            .main-header {
+                padding: 30px 20px;
+            }
+            .content-wrapper {
+                padding: 24px 16px;
+            }
+            .content-section {
+                padding: 22px;
+            }
+            .product-info-panel {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .color-item {
+                width: 36px;
+                height: 36px;
+            }
+            .size-item {
+                padding: 6px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="site-container">
+    <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+    <label for="burger-toggle" class="burger-icon">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <header class="main-header">
+        <span class="logo-text">Лабораторная работа №8</span>
+        <div class="student-name">Поплутин Кирилл Русланович | ПЗТ-43</div>
+    </header>
+
+    <nav class="main-nav">
+        <ul class="nav-links">
+            <li><a href="#">Главная</a></li>
+            <li><a href="#">Каталог</a></li>
+            <li><a href="#">Регистрация</a></li>
+            <li><a href="#">О нас</a></li>
+            <li><a href="#">Контакты</a></li>
+        </ul>
+    </nav>
+
+    <main class="content-wrapper">
+        <!-- Вертикальная структура: карточка NIKE сверху, форма регистрации снизу -->
+        <div class="vertical-layout">
+            <!-- Карточка Nike — здесь теперь чистая фотография кроссовка -->
+            <section class="content-section nike-card">
+                <div class="badge-new">Новая коллекция</div>
+                <h1 class="product-title">Кеды Nike Court Vision LO</h1>
+                
+                <!-- Блок с фотографией: никакой лишней надписи над картинкой, только изображение -->
+                <div class="product-image-wrapper">
+                    <img src="image/600018687072b0.webp" class="shoe-image" alt="Nike Court Vision LO" onerror="this.onerror=null; this.src='https://placehold.co/400x300/222/ffd966?text=Nike+Court+Vision';">
+                </div>
+
+                <!-- Нижняя панель: сюда вынесена информация о выбранном цвете и размере  -->
+                <div class="product-info-panel" id="productInfoPanel">
+                    <div class="selected-detail"> Цвет: <span id="selectedColorName">Черный</span></div>
+                    <div class="selected-detail"> Размер: <span id="selectedSizeValue">43</span></div>
+                </div>
+
+                <div class="product-details">
+                    <div class="price-row">
+                        <span class="price" id="displayPrice">4 999 ₽</span>
+                        <span class="rating">★★★★☆ <small>(52)</small></span>
+                    </div>
+
+                    <div class="option-label">Выберите цвет:</div>
+                    <div class="colors" id="colorSelector">
+                        <div class="color-item black" data-color="black"></div>
+                        <div class="color-item white" data-color="white"></div>
+                        <div class="color-item beige" data-color="beige"></div>
+                    </div>
+
+                    <div class="option-label">Размер (RU):</div>
+                    <div class="sizes-grid" id="sizeSelector">
+                        <div class="size-item" data-size="41">41</div>
+                        <div class="size-item" data-size="42">42</div>
+                        <div class="size-item selected" data-size="43">43</div>
+                        <div class="size-item" data-size="44">44</div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-primary" id="addToCartBtn">В корзину</button>
+                        <button class="btn-secondary" id="creditBtn">В кредит</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Форма регистрации (расположена снизу) -->
+            <section class="content-section registration-form">
+                <h2 class="custom-heading">Регистрация</h2>
+                <form id="registerForm" class="styled-form" novalidate>
+                    <div class="input-group" id="accountGroup">
+                        <label>Номер лицевого счета *</label>
+                        <input type="text" id="accountNum" class="styled-input" placeholder="000000">
+                        <span class="error-message" id="accountError"></span>
+                    </div>
+                    
+                    <div class="input-row">
+                        <div class="input-group" id="houseGroup">
+                            <label>Дом *</label>
+                            <input type="text" id="houseNum" class="styled-input" placeholder="12">
+                            <span class="error-message" id="houseError"></span>
+                        </div>
+                        <div class="input-group">
+                            <label>Квартира</label>
+                            <input type="text" id="apartmentNum" class="styled-input" placeholder="45">
+                        </div>
+                    </div>
+
+                    <div class="input-group" id="emailGroup">
+                        <label>E-mail *</label>
+                        <input type="email" id="emailInput" class="styled-input" placeholder="mail@example.com">
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="input-group" id="passwordGroup">
+                        <label>Пароль *</label>
+                        <input type="password" id="passwordInput" class="styled-input" placeholder="минимум 6 символов">
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agreeCheckbox">
+                        <span>Принимаю условия обработки данных</span>
+                    </label>
+
+                    <button type="button" id="createAccountBtn" class="btn-primary full-width">Создать аккаунт</button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>© 2026 Адаптивная вёрстка | Выполнил: Поплутин К.Р.</p>
+        <div class="social-links">
+            <a href="#">VK</a> | <a href="#">TG</a> | <a href="#">IG</a>
+        </div>
+    </footer>
+</div>
+
+<script>
+    (function() {
+        // ---------- ЛОГИКА NIKE  ----------
+        const colorPrices = {
+            black: 4999,
+            white: 5299,
+            beige: 5499
+        };
+        let currentColor = "black";
+        let currentSize = "43";
+        
+        const priceSpan = document.getElementById('displayPrice');
+        const colorItems = document.querySelectorAll('.color-item');
+        const sizeItems = document.querySelectorAll('.size-item');
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const creditBtn = document.getElementById('creditBtn');
+        
+        // Элементы панели с информацией о выбранных параметрах (расположена строго под фото)
+        const selectedColorNameSpan = document.getElementById('selectedColorName');
+        const selectedSizeValueSpan = document.getElementById('selectedSizeValue');
+        
+        // Функция обновления цены и панели с цветом/размером
+        function updateNikeUI() {
+            let basePrice = colorPrices[currentColor] || 4999;
+            priceSpan.innerText = `${basePrice.toLocaleString()} ₽`;
+            
+            let colorDisplay = "";
+            if(currentColor === "black") colorDisplay = "Черный";
+            if(currentColor === "white") colorDisplay = "Белый";
+            if(currentColor === "beige") colorDisplay = "Бежевый";
+            
+            if(selectedColorNameSpan) selectedColorNameSpan.innerText = colorDisplay;
+            if(selectedSizeValueSpan) selectedSizeValueSpan.innerText = currentSize;
+        }
+        
+        // Обработка выбора цвета
+        colorItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const colorVal = item.getAttribute('data-color');
+                if(colorVal) {
+                    colorItems.forEach(c => c.classList.remove('selected'));
+                    item.classList.add('selected');
+                    currentColor = colorVal;
+                    updateNikeUI();
+                    let colorName = colorVal === 'black' ? 'Черный' : (colorVal === 'white' ? 'Белый' : 'Бежевый');
+                    showToast(`Цвет: ${colorName} выбран`, 1200);
+                }
+            });
+        });
+        
+        // Обработка выбора размера
+        sizeItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const sizeVal = item.getAttribute('data-size');
+                if(sizeVal) {
+                    sizeItems.forEach(s => s.classList.remove('selected'));
+                    item.classList.add('selected');
+                    currentSize = sizeVal;
+                    updateNikeUI();
+                    showToast(`Размер ${currentSize}`, 1000);
+                }
+            });
+        });
+        
+        // Инициализация выбранных состояния
+        const defaultBlack = document.querySelector('.color-item.black');
+        if(defaultBlack) defaultBlack.classList.add('selected');
+        currentSize = "43";
+        currentColor = "black";
+        updateNikeUI();
+        
+        // Корзина
+        addToCartBtn.addEventListener('click', () => {
+            let priceVal = colorPrices[currentColor];
+            let colorText = currentColor === 'black' ? 'Черный' : (currentColor === 'white' ? 'Белый' : 'Бежевый');
+            showToast(`Добавлено: Nike Court Vision LO (${colorText}, ${currentSize} размер) на сумму ${priceVal.toLocaleString()} ₽`, 2200);
+        });
+        
+        // Кредит
+        creditBtn.addEventListener('click', () => {
+            let priceVal = colorPrices[currentColor];
+            let monthly = Math.round(priceVal / 6);
+            showToast(`Кредит: 0% первый взнос, примерно ${monthly} ₽ в месяц на 6 месяцев`, 2500);
+        });
+        
+        // ---------- ФОРМА РЕГИСТРАЦИИ (валидация, без эмодзи в сообщениях) ----------
+        const accountInput = document.getElementById('accountNum');
+        const houseInput = document.getElementById('houseNum');
+        const emailInput = document.getElementById('emailInput');
+        const passwordInput = document.getElementById('passwordInput');
+        const agreeCheck = document.getElementById('agreeCheckbox');
+        const createBtn = document.getElementById('createAccountBtn');
+        
+        const accountError = document.getElementById('accountError');
+        const houseError = document.getElementById('houseError');
+        const emailError = document.getElementById('emailError');
+        const passwordError = document.getElementById('passwordError');
+        
+        function validateForm() {
+            let isValid = true;
+            
+            // Лицевой счет: только цифры, 3-12 символов
+            const accountVal = accountInput.value.trim();
+            if(!accountVal) {
+                accountError.innerText = 'Введите номер лицевого счета';
+                accountInput.classList.add('error-border');
+                isValid = false;
+            } else if(!/^\d+$/.test(accountVal)) {
+                accountError.innerText = 'Допустимы только цифры';
+                accountInput.classList.add('error-border');
+                isValid = false;
+            } else if(accountVal.length < 3 || accountVal.length > 12) {
+                accountError.innerText = 'От 3 до 12 цифр';
+                accountInput.classList.add('error-border');
+                isValid = false;
+            } else {
+                accountError.innerText = '';
+                accountInput.classList.remove('error-border');
+            }
+            
+            // Дом: обязательное, буквы/цифры/дефис/слеш
+            const houseVal = houseInput.value.trim();
+            if(!houseVal) {
+                houseError.innerText = 'Укажите номер дома';
+                houseInput.classList.add('error-border');
+                isValid = false;
+            } else if(!/^[А-Яа-яA-Za-z0-9\s\/\-]+$/.test(houseVal)) {
+                houseError.innerText = 'Некорректный номер дома';
+                houseInput.classList.add('error-border');
+                isValid = false;
+            } else {
+                houseError.innerText = '';
+                houseInput.classList.remove('error-border');
+            }
+            
+            // Email
+            const emailVal = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@([^\s@]+\.)+[^\s@]+$/;
+            if(!emailVal) {
+                emailError.innerText = 'Электронная почта обязательна';
+                emailInput.classList.add('error-border');
+                isValid = false;
+            } else if(!emailRegex.test(emailVal)) {
+                emailError.innerText = 'Введите корректный email (пример: name@domain.ru)';
+                emailInput.classList.add('error-border');
+                isValid = false;
+            } else {
+                emailError.innerText = '';
+                emailInput.classList.remove('error-border');
+            }
+            
+            // Пароль
+            const pwdVal = passwordInput.value;
+            if(!pwdVal) {
+                passwordError.innerText = 'Введите пароль';
+                passwordInput.classList.add('error-border');
+                isValid = false;
+            } else if(pwdVal.length < 6) {
+                passwordError.innerText = 'Пароль должен содержать минимум 6 символов';
+                passwordInput.classList.add('error-border');
+                isValid = false;
+            } else {
+                passwordError.innerText = '';
+                passwordInput.classList.remove('error-border');
+            }
+            
+            // Согласие
+            if(!agreeCheck.checked) {
+                showToast('Необходимо принять условия обработки данных', 2000);
+                isValid = false;
+            }
+            return isValid;
+        }
+        
+        function clearErrors() {
+            [accountInput, houseInput, emailInput, passwordInput].forEach(inp => inp.classList.remove('error-border'));
+            accountError.innerText = '';
+            houseError.innerText = '';
+            emailError.innerText = '';
+            passwordError.innerText = '';
+        }
+        
+        createBtn.addEventListener('click', () => {
+            clearErrors();
+            if(validateForm()) {
+                const userEmail = emailInput.value.trim();
+                showToast(`Аккаунт для ${userEmail} успешно создан`, 3000);
+                // Не сбрасываем форму полностью, но можно убрать чекбокс? По желанию оставим данные.
+                // Чтобы улучшить UX — не очищаем все поля (имитация успеха)
+            } else {
+                showToast('Проверьте корректность заполнения полей', 2200);
+            }
+        });
+        
+        // Убираем ошибки при вводе
+        const removeErrorOnInput = (inputElem, errorSpan) => {
+            inputElem.addEventListener('input', () => {
+                inputElem.classList.remove('error-border');
+                if(errorSpan) errorSpan.innerText = '';
+            });
+        };
+        removeErrorOnInput(accountInput, accountError);
+        removeErrorOnInput(houseInput, houseError);
+        removeErrorOnInput(emailInput, emailError);
+        removeErrorOnInput(passwordInput, passwordError);
+        
+        // Toast функция без эмодзи, но дружелюбная
+        function showToast(message, duration = 2000) {
+            let existingToast = document.querySelector('.toast-msg');
+            if(existingToast) existingToast.remove();
+            const toast = document.createElement('div');
+            toast.className = 'toast-msg';
+            toast.innerText = message;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, duration);
+        }
+        
+        // Приветствие
+        setTimeout(() => {
+            showToast('Добро пожаловать. Выберите цвет и размер', 2300);
+        }, 200);
+        
+        // Бургер: закрытие меню при клике на ссылку
+        const burgerCheck = document.getElementById('burger-toggle');
+        const navLinkItems = document.querySelectorAll('.nav-links a');
+        if(burgerCheck) {
+            navLinkItems.forEach(link => {
+                link.addEventListener('click', () => {
+                    if(window.innerWidth <= 768) {
+                        burgerCheck.checked = false;
+                    }
+                });
+            });
+        }
+        
+        // Дополнительно: обработка ошибки загрузки изображения, чтобы если файл image/600018687072b0.webp отсутствует,
+        // показывался плейсхолдер с кроссовкой (но мы уже добавили onerror в img)
+        const actualImg = document.querySelector('.shoe-image');
+        if(actualImg && actualImg.complete) {
+            const naturalDimensions = actualImg.naturalWidth;
+            if(naturalDimensions === 0) {
+                actualImg.src = 'https://placehold.co/400x300/222/ffd966?text=Nike+Court+Vision';
+            }
+        }
+    })();
+</script>
+</body>
+</html>
