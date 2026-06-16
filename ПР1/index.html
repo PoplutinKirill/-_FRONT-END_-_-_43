@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Акватика — Дайвинг в Москве</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* Burger overlay nav */
+    .burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 38px; height: 38px; cursor: pointer; z-index: 200; background: none; border: none; padding: 4px; flex-shrink: 0; }
+    .burger span { display: block; height: 3px; width: 100%; background: #fff; border-radius: 2px; transition: all 0.3s; }
+    .burger.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+    .burger.open span:nth-child(2) { opacity: 0; }
+    .burger.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 20, 50, 0.97);
+      z-index: 150;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: #00aadd; }
+    .mobile-menu .mobile-menu__btn { margin-top: 10px; }
+
+    @media (max-width: 900px) {
+      .burger { display: flex; }
+      .mobile-menu { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER / NAV ===== -->
+<header class="header">
+  <div class="container header__inner">
+    <div class="logo">
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="21" stroke="#00AADD" stroke-width="2"/>
+        <path d="M8 26c4-6 10-10 14-10s8 6 14 6" stroke="#00AADD" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <path d="M8 31c4-4 10-8 14-8s8 5 14 5" stroke="#00AADD" stroke-width="2" stroke-linecap="round" fill="none" opacity=".6"/>
+      </svg>
+      <span class="logo__text">Акватика</span>
+    </div>
+    <nav class="nav">
+      <a href="#">О клубе</a>
+      <a href="#">Обучение</a>
+      <a href="#">Снаряжение</a>
+      <a href="#">Туры</a>
+      <a href="#">Акции</a>
+      <a href="#">Отзывы</a>
+      <a href="#">Контакты</a>
+    </nav>
+    <div class="header__actions">
+      <a href="#" class="btn btn--outline-white">Обратный звонок</a>
+      <div class="social-icons">
+        <a href="#" class="si">vk</a>
+        <a href="#" class="si">in</a>
+        <a href="#" class="si">fb</a>
+      </div>
+    </div>
+    <button class="burger" id="burgerBtn" aria-label="Меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== MOBILE MENU ===== -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#" onclick="closeMobile()">О клубе</a>
+  <a href="#" onclick="closeMobile()">Обучение</a>
+  <a href="#" onclick="closeMobile()">Снаряжение</a>
+  <a href="#" onclick="closeMobile()">Туры</a>
+  <a href="#" onclick="closeMobile()">Акции</a>
+  <a href="#" onclick="closeMobile()">Отзывы</a>
+  <a href="#" onclick="closeMobile()">Контакты</a>
+  <a href="#" class="btn btn--primary mobile-menu__btn">Обратный звонок</a>
+</div>
+
+<script>
+  const btn = document.getElementById('burgerBtn');
+  const menu = document.getElementById('mobileMenu');
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('open');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  });
+  function closeMobile() {
+    btn.classList.remove('open');
+    menu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+</script>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero__overlay"></div>
+  <div class="hero__diver">
+    <!-- SVG diver silhouette -->
+    <svg viewBox="0 0 300 500" xmlns="http://www.w3.org/2000/svg" class="diver-svg">
+      <ellipse cx="150" cy="180" rx="30" ry="35" fill="#1a2a3a" opacity=".85"/>
+      <rect x="120" y="210" width="60" height="120" rx="18" fill="#1a2a3a" opacity=".85"/>
+      <rect x="100" y="215" width="20" height="90" rx="10" fill="#1a4a6a" opacity=".85"/>
+      <rect x="180" y="215" width="20" height="90" rx="10" fill="#1a4a6a" opacity=".85"/>
+      <rect x="125" y="325" width="22" height="80" rx="11" fill="#1a2a3a" opacity=".85"/>
+      <rect x="153" y="325" width="22" height="80" rx="11" fill="#1a2a3a" opacity=".85"/>
+      <path d="M125 400 Q118 430 105 440" stroke="#1a2a3a" stroke-width="16" stroke-linecap="round" fill="none" opacity=".85"/>
+      <path d="M175 400 Q182 430 195 440" stroke="#1a2a3a" stroke-width="16" stroke-linecap="round" fill="none" opacity=".85"/>
+      <rect x="138" y="148" width="24" height="30" rx="8" fill="#00aadd" opacity=".9"/>
+      <!-- bubbles -->
+      <circle cx="170" cy="140" r="5" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" class="bubble b1"/>
+      <circle cx="180" cy="115" r="8" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" class="bubble b2"/>
+      <circle cx="172" cy="90" r="4" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" class="bubble b3"/>
+    </svg>
+  </div>
+  <div class="container hero__content">
+    <p class="hero__sub">Дайвинг клуб Акватика</p>
+    <h1 class="hero__title">Путешествие в тысячу миль<br/><span>Начинается с первого клика</span></h1>
+    <a href="#" class="btn btn--primary btn--lg">Хочу нырять...</a>
+    <div class="hero__badges">
+      <span>✔ Работаем с 2009 года</span>
+      <span>✔ Более 2500 учеников</span>
+    </div>
+  </div>
+  <div class="wave-bottom"></div>
+</section>
+
+<!-- ===== FEATURES ===== -->
+<section class="features">
+  <div class="container features__grid">
+    <div class="feature-card">
+      <div class="feature-card__icon"></div>
+      <h3>Доступный дайвинг</h3>
+      <p>Акции и особые предложения на курсы обучения</p>
+      <a href="#" class="btn btn--blue-sm">Узнать больше</a>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card__icon"></div>
+      <h3>Онлайн запись</h3>
+      <p>Оцените свой отзыв о нас, мы прислушиваемся к каждому</p>
+      <a href="#" class="btn btn--blue-sm">Оставить заявку</a>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card__icon"></div>
+      <h3>Сертификаты</h3>
+      <p>Дайвинг в подарок для ваших друзей и близких</p>
+      <a href="#" class="btn btn--blue-sm">Приобрести</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ABOUT ===== -->
+<section class="about section">
+  <div class="container">
+    <p class="section__eyebrow">Обучение дайвингу в Москве</p>
+    <h2 class="section__title">Дайвинг <em>в Москве</em></h2>
+    <p class="about__text">Добро пожаловать! На странице нашего сайта вы найдете всю необходимую информацию вашего увлечения. Более подробно обо всём вам расскажут разделы сайта, благодаря отзывам, статьям вы ознакомитесь с нами поближе. Вы сможете оставить свой отзыв о путешествиях, в том числе мы создали специальный блог, где вы можете разместить свои отзывы о путешествиях. В том числе вы найдете специальный форум и  чат, где "живут" участники клуба, которые всегда рады новым знакомствам.</p>
+  </div>
+</section>
+
+<!-- ===== HOT OFFERS ===== -->
+<section class="offers section">
+  <div class="container">
+    <p class="section__eyebrow">Успей приобрести путёвку</p>
+    <h2 class="section__title">Горячие <em>предложения</em></h2>
+    <div class="cards-grid">
+      <div class="offer-card">
+        <div class="offer-card__img" style="background:linear-gradient(135deg,#0066aa,#00aadd)">
+          <div class="diver-mini"></div>
+        </div>
+        <div class="offer-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Специальное предложение курса Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card__img" style="background:linear-gradient(135deg,#004488,#0077bb)">
+          <div class="diver-mini"></div>
+        </div>
+        <div class="offer-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Специальное предложение курса Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card__img" style="background:linear-gradient(135deg,#006699,#0099cc)">
+          <div class="diver-mini"></div>
+        </div>
+        <div class="offer-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Специальное предложение курса Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+      <div class="offer-card">
+        <div class="offer-card__img" style="background:linear-gradient(135deg,#003366,#006699)">
+          <div class="diver-mini"></div>
+        </div>
+        <div class="offer-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Специальное предложение курса Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="testimonials">
+  <div class="wave-top-blue"></div>
+  <div class="testimonials__bg">
+    <div class="container">
+      <p class="section__eyebrow light">Оцените нас самим!</p>
+      <h2 class="section__title light">Отзывы <em>о нашей работе</em></h2>
+      <div class="reviews-slider">
+        <div class="review-card review-card--side">
+          <div class="review-card__avatar">
+            <div class="avatar-circle">В</div>
+          </div>
+          <p class="review-name">Валентин М.</p>
+        </div>
+        <div class="review-card review-card--main">
+          <div class="review-card__avatar">
+            <div class="avatar-circle avatar-circle--lg">В</div>
+          </div>
+          <h4>Валентин М.</h4>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed semper justo nec arcu mollis, sed congue ad mattis. Donec feugiat pellentesque accumsan.</p>
+          <div class="review-dots">
+            <span class="dot dot--active"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <div class="review-card review-card--side">
+          <div class="review-card__avatar">
+            <div class="avatar-circle">В</div>
+          </div>
+          <p class="review-name">Валентин М.</p>
+        </div>
+      </div>
+      <div class="reviews-cta">
+        <a href="#" class="btn btn--white-outline">Просмотреть все отзывы</a>
+      </div>
+    </div>
+  </div>
+  <div class="wave-bottom-blue"></div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="gallery section">
+  <div class="container">
+    <p class="section__eyebrow">Живые эмоции</p>
+    <h2 class="section__title">Наша <em>фото-галерея</em></h2>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:linear-gradient(135deg,#003366 0%,#006699 100%)"><span></span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#004488 0%,#0077bb 100%)"><span></span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#005599 0%,#0088cc 100%)"><span></span></div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#006699 0%,#0099dd 100%)"><span></span></div>
+    </div>
+    <div class="section__cta">
+      <a href="#" class="btn btn--primary">Смотреть все фото</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BLOG ===== -->
+<section class="blog section">
+  <div class="container">
+    <p class="section__eyebrow">Будь в курсе последних новостей</p>
+    <h2 class="section__title">Наш <em>блог</em></h2>
+    <div class="cards-grid">
+      <div class="blog-card">
+        <div class="blog-card__img" style="background:linear-gradient(135deg,#0066aa,#00aadd)"><span></span></div>
+        <div class="blog-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Тут интересная новость про наш клуб Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card__img" style="background:linear-gradient(135deg,#004488,#0077bb)"><span></span></div>
+        <div class="blog-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Тут интересная новость про наш клуб Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card__img" style="background:linear-gradient(135deg,#006699,#0099cc)"><span></span></div>
+        <div class="blog-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Тут интересная новость про наш клуб Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-card__img" style="background:linear-gradient(135deg,#003366,#006699)"><span></span></div>
+        <div class="blog-card__body">
+          <h4>Peak Performance Buoyancy</h4>
+          <p>Тут интересная новость про наш клуб Peak Performance Buoyancy.</p>
+          <a href="#" class="link-arrow">Перейти →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SOCIAL ===== -->
+<section class="social-section section">
+  <div class="container">
+    <p class="section__eyebrow">Следите за нами в социальных сетях</p>
+    <h2 class="section__title">Присоединяйся <em>к нам</em></h2>
+    <div class="social-grid">
+      <div class="social-card">
+        <div class="social-card__icon vk">VK</div>
+        <p class="social-card__count">Уже более 3000 тысяч<br/><strong>нашей в курсе новостей</strong></p>
+        <a href="#" class="btn btn--blue-sm">Присоединиться</a>
+      </div>
+      <div class="social-card">
+        <div class="social-card__icon fb">f</div>
+        <p class="social-card__count">Уже более 3000 тысяч<br/><strong>нашей в курсе новостей</strong></p>
+        <a href="#" class="btn btn--blue-sm">Присоединиться</a>
+      </div>
+      <div class="social-card">
+        <div class="social-card__icon tw">✦</div>
+        <p class="social-card__count">Уже более 3000 тысяч<br/><strong>нашей в курсе новостей</strong></p>
+        <a href="#" class="btn btn--blue-sm">Присоединиться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wave-top-dark"></div>
+  <div class="footer__main">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <svg width="40" height="40" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="22" cy="22" r="21" stroke="#00AADD" stroke-width="2"/>
+          <path d="M8 26c4-6 10-10 14-10s8 6 14 6" stroke="#00AADD" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <span class="logo__text">Акватика</span>
+        <p class="footer__phone">+7 (495) 545 67 02</p>
+        <p class="footer__email">scuba-diver@mail.ru</p>
+      </div>
+      <nav class="footer__nav">
+        <a href="#">О клубе</a>
+        <a href="#">Обучение</a>
+        <a href="#">Снаряжение</a>
+        <a href="#">Туры</a>
+        <a href="#">Акции</a>
+        <a href="#">Отзывы</a>
+        <a href="#">Контакты</a>
+      </nav>
+      <div class="footer__social">
+        <a href="#" class="footer__si">vk</a>
+        <a href="#" class="footer__si">in</a>
+        <a href="#" class="footer__si">fb</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
