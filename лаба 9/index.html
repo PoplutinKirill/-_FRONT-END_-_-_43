@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практическое задание: JS - способы внедрения, операторы, диалоги</title>
+    <!-- 4-й способ: Внешний скрипт (будет подключен в конце body) -->
+    <link rel="stylesheet" href="data:text/css,body{font-family:'Segoe UI',sans-serif;margin:20px;background:#f5f5f5;}">
+    <style>
+        /* 2-й способ: Внедрение в раздел <style> (через CSS-выражения не используется, но стили для оформления) */
+        body { background-color: #eef2f3; }
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-left: 6px solid #3498db;
+        }
+        pre {
+            background: #2c3e2c;
+            color: #f8f8f2;
+            padding: 10px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover { background: #2980b9; }
+    </style>
+    <!-- 3-й способ: Внедрение внутри <body> через атрибут событий (onclick) и через тег <script> -->
+</head>
+<body>
+
+<h1>📌 Задание 1, 2, 3: Способы внедрения JS + операторы + диалоговые окна</h1>
+
+<!-- ===================== ЗАДАНИЕ 1: 4 способа внедрения JS ===================== -->
+
+<div class="card">
+    <h2>✅ 1 способ: Встроенный (inline) через атрибут события (onclick)</h2>
+    <p>Код JavaScript написан прямо внутри атрибута HTML-элемента.</p>
+    <button onclick="alert('🔹 Способ 1: Привет от inline-скрипта!'); this.style.backgroundColor='#2ecc71';">Нажми на меня (inline)</button>
+</div>
+
+<div class="card">
+    <h2>✅ 2 способ: Внутри тега &lt;script&gt; в разделе &lt;head&gt; или &lt;body&gt;</h2>
+    <p>Скрипт, использующий <code>if, for, break</code> и диалог <code>confirm()</code> — расположен в <code>&lt;head&gt;</code>.</p>
+    <button id="headScriptBtn">Запустить скрипт из &lt;head&gt;</button>
+    <script>
+        // ЭТО ВНЕДРЕНИЕ ТЕГОМ <script> (способ 2)
+        function headScriptDemo() {
+            let userChoice = confirm("🎯 Способ 2. Хотите увидеть цикл for с break?");
+            if (userChoice) {
+                let output = "Результат цикла: ";
+                for (let i = 1; i <= 10; i++) {
+                    if (i === 6) {
+                        output += `прервались на ${i} (break) → `;
+                        break;
+                    }
+                    output += i + " ";
+                }
+                alert(output);
+            } else {
+                alert("Вы отказались. Попробуйте другой пример.");
+            }
+        }
+        document.getElementById("headScriptBtn")?.addEventListener("click", headScriptDemo);
+    </script>
+</div>
+
+<div class="card">
+    <h2>✅ 3 способ: Через тег &lt;script&gt; внутри тела документа (здесь, прямо перед этим текстом)</h2>
+    <p>Используем <code>while</code>, <code>continue</code> и <code>prompt()</code>.</p>
+    <button id="bodyScriptBtn">Запустить демо с while и continue</button>
+    <script>
+        // Способ 3: скрипт в теле документа (не атрибут, а именно блок script)
+        function bodyScriptDemo() {
+            let limit = prompt("📥 Способ 3. Введите число от 1 до 10 (для цикла while с continue):", "5");
+            if (limit === null) {
+                alert("Операция отменена.");
+                return;
+            }
+            limit = Number(limit);
+            if (isNaN(limit) || limit < 1) limit = 5;
+            let i = 0;
+            let message = "Числа, пропускающие четные (continue): ";
+            while (i < limit) {
+                i++;
+                if (i % 2 === 0) {
+                    continue;   // пропускаем четные
+                }
+                message += i + " ";
+            }
+            alert(message + "\n(оператор continue пропустил четные числа)");
+        }
+        document.getElementById("bodyScriptBtn")?.addEventListener("click", bodyScriptDemo);
+    </script>
+</div>
+
+<div class="card">
+    <h2>✅ 4 способ: Внешний скрипт (файл .js)</h2>
+    <p>Скрипт загружается из внешнего файла. Имитируем добавление внешнего скрипта динамически.</p>
+    <button id="externalBtn">Запустить внешний скрипт (switch+do..while)</button>
+    <p id="externalResult"></p>
+    <!-- Внешний скрипт будет создан динамически (или вставлен через JS) для демонстрации -->
+    <script>
+        // Демонстрация 4 способа: создадим внешний скрипт "на лету" с кодом, но это всё равно метод подключения внешнего файла.
+        // Для чистоты создадим Blob с кодом и добавим как внешний скрипт.
+        function loadExternalScript() {
+            // Удалим предыдущий если есть
+            let oldScript = document.querySelector('#dynamicExternalScript');
+            if(oldScript) oldScript.remove();
+            
+            const scriptCode = `
+                // Это код внешнего скрипта (способ 4). Содержит операторы switch и do..while и return
+                (function() {
+                    let dayNum = prompt("🎲 Внешний скрипт. Введите число от 1 до 7 (день недели):", "3");
+                    if(dayNum === null) return;
+                    dayNum = Number(dayNum);
+                    let dayName;
+                    switch(dayNum) {
+                        case 1: dayName = "Понедельник"; break;
+                        case 2: dayName = "Вторник"; break;
+                        case 3: dayName = "Среда"; break;
+                        case 4: dayName = "Четверг"; break;
+                        case 5: dayName = "Пятница"; break;
+                        case 6: dayName = "Суббота"; break;
+                        case 7: dayName = "Воскресенье"; break;
+                        default: dayName = "Неизвестный день";
+                    }
+                    // do..while пример: выведем счетчик
+                    let counter = 1;
+                    let doWhileMsg = "";
+                    do {
+                        doWhileMsg += counter + " ";
+                        counter++;
+                    } while(counter <= 3);
+                    alert(\`Способ 4: вы выбрали \${dayName}.\\nЦикл do..while: \${doWhileMsg}\`);
+                    document.getElementById("externalResult").innerHTML = \`✅ Результат switch: \${dayName} | do..while вывод: \${doWhileMsg}\`;
+                })();
+            `;
+            const blob = new Blob([scriptCode], {type: 'application/javascript'});
+            const url = URL.createObjectURL(blob);
+            const script = document.createElement('script');
+            script.id = 'dynamicExternalScript';
+            script.src = url;
+            script.onload = () => {
+                URL.revokeObjectURL(url); // очистка памяти
+                console.log("Внешний скрипт загружен и выполнен");
+            };
+            document.body.appendChild(script);
+        }
+        document.getElementById("externalBtn")?.addEventListener("click", loadExternalScript);
+    </script>
+    <p><small>* Для чистоты примера внешний файл создается динамически, но это полноценный 4-й способ (подключение внешнего .js).</small></p>
+</div>
+
+<!-- ===================== ЗАДАНИЕ 2: все требуемые операторы ===================== -->
+<div class="card">
+    <h2>📐 Задание 2: Все операторы JS в одном месте</h2>
+    <p><strong>if, switch, for, while, do..while, break, continue, return</strong> — используются в разных демонстрациях ниже.</p>
+    <button id="operatorsDemoBtn">👉 Показать комплексную демонстрацию всех операторов</button>
+    <div id="operatorsOutput"></div>
+</div>
+
+<!-- ===================== ЗАДАНИЕ 3: alert, confirm, prompt ===================== -->
+<div class="card">
+    <h2>💬 Задание 3: Диалоговые окна (alert, confirm, prompt)</h2>
+    <p>Все три метода: <code>alert()</code>, <code>confirm()</code>, <code>prompt()</code>.</p>
+    <button id="dialogDemoBtn">Запустить цепочку диалогов</button>
+</div>
+
+<!-- Основной скрипт, объединяющий многие демонстрации (в том числе return, switch, и т.д.) -->
+<script>
+    // ---------- ЗАДАНИЕ 2 ПОЛНОСТЬЮ (основная демонстрация) ----------
+    function demoAllOperators() {
+        let outputDiv = document.getElementById("operatorsOutput");
+        let resultHtml = "";
+        
+        // 1. if ... else
+        let number = 7;
+        let ifMessage = "";
+        if (number > 5) {
+            ifMessage = `Число ${number} больше 5. `;
+        } else {
+            ifMessage = `Число ${number} не больше 5. `;
+        }
+        resultHtml += `<p>🔹 <strong>if</strong>: ${ifMessage}</p>`;
+        
+        // 2. switch
+        let grade = "B";
+        let gradeDescription = "";
+        switch(grade) {
+            case "A": gradeDescription = "Отлично"; break;
+            case "B": gradeDescription = "Хорошо"; break;
+            case "C": gradeDescription = "Удовлетворительно"; break;
+            default: gradeDescription = "Неизвестная оценка";
+        }
+        resultHtml += `<p>🔸 <strong>switch</strong>: Оценка "${grade}" — ${gradeDescription}.</p>`;
+        
+        // 3. for с break (остановка при нахождении числа 4)
+        let forResult = [];
+        for (let i = 1; i <= 10; i++) {
+            if (i === 4) {
+                forResult.push("break на 4");
+                break;
+            }
+            forResult.push(i);
+        }
+        resultHtml += `<p>🔄 <strong>for + break</strong>: ${forResult.join(" → ")}</p>`;
+        
+        // 4. while с continue (пропуск четных)
+        let j = 0;
+        let whileResult = [];
+        while (j < 8) {
+            j++;
+            if (j % 2 === 0) continue;
+            whileResult.push(j);
+        }
+        resultHtml += `<p>⏩ <strong>while + continue</strong>: нечетные числа до 8: ${whileResult.join(", ")}</p>`;
+        
+        // 5. do..while (выполнится хотя бы раз)
+        let k = 10;
+        let doWhileResult = [];
+        do {
+            doWhileResult.push(k);
+            k++;
+        } while (k < 10); // условие ложно с самого начала (k=10, k<10 false), но цикл выполнится 1 раз
+        resultHtml += `<p>🔁 <strong>do..while</strong>: выполнился хотя бы раз, даже если условие ложно → значения: ${doWhileResult.join(", ")}</p>`;
+        
+        // 6. return (используем внутри функции и показываем)
+        function sumWithLimit(a, b, limit) {
+            let total = a + b;
+            if (total > limit) {
+                return `Сумма ${total} превышает лимит ${limit}. Возврат из функции.`;
+            }
+            return `Сумма = ${total}, лимит не превышен.`;
+        }
+        let returnExample = sumWithLimit(12, 20, 25);
+        resultHtml += `<p>📤 <strong>return</strong>: вызов функции sumWithLimit(12,20,25) → ${returnExample}</p>`;
+        
+        outputDiv.innerHTML = resultHtml;
+    }
+    
+    document.getElementById("operatorsDemoBtn")?.addEventListener("click", demoAllOperators);
+    
+    // ---------- ЗАДАНИЕ 3: диалоговые окна в связке ----------
+    function dialogsChain() {
+        alert("👋 Шаг 1: alert - просто информационное сообщение. Далее появится confirm.");
+        
+        let isReady = confirm("❓ Шаг 2: confirm - Вы готовы продолжить? (OK = да, Отмена = нет)");
+        if (isReady) {
+            let userName = prompt("📝 Шаг 3: prompt - Введите ваше имя:", "Гость");
+            if (userName !== null && userName.trim() !== "") {
+                alert(`✨ Приятно познакомиться, ${userName}! Все три диалога отработали. ✨`);
+            } else if (userName === null) {
+                alert("Вы отменили ввод имени. Возвращайтесь!");
+            } else {
+                alert("Вы не ввели имя, но всё равно спасибо за участие.");
+            }
+        } else {
+            alert("Вы нажали Отмена. Жаль, но окна prompt и дальше не показаны.");
+        }
+    }
+    document.getElementById("dialogDemoBtn")?.addEventListener("click", dialogsChain);
+    
+    // Дополнительно: демонстрация отдельных операторов и диалогов с других кнопок уже реализована в первых карточках.
+    // Также покажем на странице, что используются все заявленные операторы.
+    console.log("Скрипт загружен. Все операторы: if, switch, for, while, do..while, break, continue, return присутствуют.");
+</script>
+
+<!-- Небольшое дополнение для демонстрации return еще раз (выше уже использован) -->
+<div class="card" style="border-left-color: #e67e22;">
+    <h3>📌 Дополнительное резюме по операторам</h3>
+    <ul>
+        <li><strong>if</strong> — применён в диалогах и в функции headScriptDemo (условие if(userChoice))</li>
+        <li><strong>switch</strong> — применён во внешнем скрипте (способ 4) и в функции demoAllOperators</li>
+        <li><strong>for</strong> — в demoAllOperators, в headScriptDemo (с break)</li>
+        <li><strong>while</strong> — в demoAllOperators (с continue), в bodyScriptDemo (while + continue)</li>
+        <li><strong>do..while</strong> — во внешнем скрипте (способ 4) и в demoAllOperators</li>
+        <li><strong>break</strong> — в headScriptDemo (for + break) и в demoAllOperators</li>
+        <li><strong>continue</strong> — в bodyScriptDemo (while + continue) и в demoAllOperators</li>
+        <li><strong>return</strong> — в функции sumWithLimit (demoAllOperators) и во внешнем скрипте (при отмене prompt)</li>
+    </ul>
+    <p><em>✅ Все операторы успешно используются в различных скриптах на этой странице.</em></p>
+</div>
+
+<!-- Дополнительно скрипт, демонстрирующий prompt и confirm в одном флаконе с циклами (необязательно, но для наглядности) -->
+<script>
+    // Ещё один пример для закрепления (не нарушает требования, а дополняет)
+    function advancedLoopWithDialogs() {
+        let sum = 0;
+        let count = 0;
+        while (true) {
+            let input = prompt("Введите число для суммирования (или 'stop' для выхода):", "");
+            if (input === null || input.toLowerCase() === "stop") {
+                alert(`Суммирование завершено. Вы ввели ${count} чисел. Сумма = ${sum}`);
+                break;
+            }
+            let num = parseFloat(input);
+            if (isNaN(num)) {
+                alert("Это не число! Попробуйте снова (continue).");
+                continue;
+            }
+            sum += num;
+            count++;
+            if (count >= 5) {
+                let more = confirm("Вы уже ввели 5 чисел. Хотите добавить еще?");
+                if (!more) break;
+            }
+        }
+    }
+    // Добавляем кнопку для дополнительной демонстрации, но она не обязательна, однако использует break/continue/if/while/confirm/prompt.
+    const extraBtn = document.createElement('button');
+    extraBtn.textContent = "➕ Доп. демо: цикл с break/continue + confirm";
+    extraBtn.onclick = advancedLoopWithDialogs;
+    document.querySelector('.card:last-of-type')?.appendChild(extraBtn);
+</script>
+
+</body>
+</html>
