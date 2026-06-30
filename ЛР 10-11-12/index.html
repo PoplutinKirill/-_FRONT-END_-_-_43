@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Задания по JavaScript</title>
+    <script>
+        // ===== ЗАДАНИЕ 1. Работа с объектом Date =====
+        function showCurrentDay() {
+            const now = new Date();
+            const day = now.getDate();
+            alert(`Текущее число месяца: ${day}`);
+        }
+    </script>
+</head>
+<body>
+
+    <!-- ===== ЗАДАНИЕ 1. Кнопка для вызова ===== -->
+    <h3>Задание 1. Текущее число месяца</h3>
+    <button onclick="showCurrentDay()">Показать число</button>
+    <hr>
+
+    <!-- ===== ЗАДАНИЕ 2. Оператор цикла do...while ===== -->
+    <h3>Задание 2. Вывод Фамилии и Имени 21 раз</h3>
+    <div id="nameOutput"></div>
+    <script>
+        (function() {
+            const fullName = "Иванов Иван"; // Замените на свои ФИО
+            let count = 0;
+            let result = "";
+            do {
+                result += `${count+1}. ${fullName}<br>`;
+                count++;
+            } while (count < 21);
+            document.getElementById('nameOutput').innerHTML = result;
+        })();
+    </script>
+    <hr>
+
+    <!-- ===== ЗАДАНИЕ 3. Работа с объектом Array ===== -->
+    <h3>Задание 3. Массив из 106 элементов, сумма чётных</h3>
+    <div id="arrayOutput"></div>
+    <script>
+        (function() {
+            // Формируем массив из 106 целых элементов (заполним случайными числами от 0 до 100)
+            const arr = [];
+            for (let i = 0; i < 106; i++) {
+                arr.push(Math.floor(Math.random() * 101)); // целые от 0 до 100
+            }
+
+            // Находим сумму чётных элементов
+            let sumEven = 0;
+            for (let i = 0; i < arr.length; i++) {
+                if (arr[i] % 2 === 0) {
+                    sumEven += arr[i];
+                }
+            }
+
+            // Вывод результатов
+            const outputDiv = document.getElementById('arrayOutput');
+            // Исходный массив (сокращённо, чтобы не занимал много места)
+            outputDiv.innerHTML += `<p><strong>Исходный массив (первые 20 элементов):</strong> ${arr.slice(0, 20).join(', ')}${arr.length > 20 ? ' ...' : ''}</p>`;
+            outputDiv.innerHTML += `<p><strong>Полный массив:</strong> [${arr.join(', ')}]</p>`;
+            outputDiv.innerHTML += `<p><strong>Сумма чётных элементов:</strong> ${sumEven}</p>`;
+        })();
+    </script>
+    <hr>
+
+    <!-- ===== ЗАДАНИЕ 4. Работа со строками String ===== -->
+    <h3>Задание 4. Операции со строками</h3>
+    <div id="stringOutput"></div>
+    <script>
+        (function() {
+            // Исходные строки
+            let S1 = "Я люблю Беларусь";
+            let S2 = "Я учусь в политехническом колледже";
+
+            // 1. Длина строки S1
+            const lengthS1 = S1.length;
+
+            // 2. Удалить из S2 подстроку "учусь"
+            // Используем replace с пустой строкой (удаляем первое вхождение)
+            let S2_modified = S2.replace("учусь", "").trim(); // trim() убирает лишние пробелы
+
+            // 3. Заменить в S1 все буквы "ю" на "*"
+            // Используем глобальный replace с регулярным выражением
+            let S1_modified = S1.replace(/ю/g, "*");
+
+            // Вывод результатов
+            const outputDiv = document.getElementById('stringOutput');
+            outputDiv.innerHTML += `<p><strong>S1:</strong> "${S1}"</p>`;
+            outputDiv.innerHTML += `<p><strong>S2:</strong> "${S2}"</p>`;
+            outputDiv.innerHTML += `<p><strong>Длина S1:</strong> ${lengthS1}</p>`;
+            outputDiv.innerHTML += `<p><strong>S2 после удаления "учусь":</strong> "${S2_modified}"</p>`;
+            outputDiv.innerHTML += `<p><strong>S1 после замены "ю" на "*":</strong> "${S1_modified}"</p>`;
+        })();
+    </script>
+</body>
+</html>
